@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Random Quote and Joke Generator</title>
+  <link rel="stylesheet" href="normalize.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app">
+    <h1>Random Quote and Joke Generator</h1>
+
+    <div class="tabs" role="tablist">
+      <button type="button" class="tab active" id="tab-quotes" role="tab" aria-selected="true">Цитаты</button>
+      <button type="button" class="tab" id="tab-jokes" role="tab" aria-selected="false">Шутки</button>
+    </div>
+
+    <p id="notice" class="notice hidden"></p>
+
+    <div id="quotes-view">
+
+    <!-- 6. Цитата дня -->
+    <section class="panel daily">
+      <h2>☀ Цитата дня</h2>
+      <p id="daily-text" class="small-quote">Загрузка...</p>
+      <p id="daily-author" class="quote-author"></p>
+    </section>
+
+    <!-- 1. Случайная цитата + автор -->
+    <div class="quote-card">
+      <p id="quote-text" class="quote-text">Загрузка...</p>
+      <p id="quote-author" class="quote-author">—</p>
+    </div>
+
+    <!-- 2. Категории -->
+    <div class="row">
+      <label for="category">Категория</label>
+      <select id="category">
+        <option value="all">Любая</option>
+        <option value="motivation">Мотивация</option>
+        <option value="love">Любовь</option>
+        <option value="life">Жизнь</option>
+        <option value="success">Успех</option>
+        <option value="philosophy">Философия</option>
+      </select>
+    </div>
+
+    <button id="btn" class="btn">Новая цитата</button>
+
+    <!-- 3 и 5. Избранное и «Поделиться» для текущей цитаты -->
+    <div class="actions">
+      <button id="fav-btn" class="ghost" type="button">☆ В избранное</button>
+      <button id="copy-btn" class="ghost" type="button">Копировать</button>
+      <button id="share-btn" class="ghost" type="button">Поделиться</button>
+    </div>
+    <div id="share-links" class="share-links hidden">
+      <a id="share-tg" target="_blank" rel="noopener">Telegram</a>
+      <a id="share-wa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="share-x" target="_blank" rel="noopener">X</a>
+    </div>
+
+    <p id="error" class="error hidden"></p>
+
+    <!-- 4. Поиск -->
+    <section class="panel">
+      <h2>Поиск цитат</h2>
+      <form id="search-form" class="search">
+        <input id="search-input" type="search" placeholder="Автор или слово, например: Einstein" aria-label="Поиск" />
+        <button class="ghost" type="submit">Найти</button>
+      </form>
+      <ul id="search-results" class="list"></ul>
+    </section>
+
+    <!-- 3. Избранные -->
+    <section class="panel">
+      <div class="panel-head">
+        <h2>★ Избранные цитаты</h2>
+        <button id="clear-fav" class="link" type="button">Очистить всё</button>
+      </div>
+      <ul id="favorites" class="list"></ul>
+    </section>
+
+    </div>
+
+    <!-- ШУТКИ -->
+    <div id="jokes-view" class="hidden">
+      <div class="quote-card">
+        <p id="joke-setup" class="quote-text">Загрузка...</p>
+        <p id="joke-delivery" class="joke-delivery hidden"></p>
+        <p id="joke-cat" class="quote-author"></p>
+      </div>
+      <div class="row">
+        <label for="joke-category">Категория</label>
+        <select id="joke-category">
+          <option value="Programming,Misc,Pun">Любая</option>
+          <option value="Programming">Программирование</option>
+          <option value="Pun">Игра слов</option>
+          <option value="Misc">Разное</option>
+        </select>
+      </div>
+      <button id="joke-btn" class="btn" type="button">Новая шутка</button>
+      <div class="actions">
+        <button id="joke-reveal" class="ghost" type="button">Показать ответ</button>
+        <button id="joke-fav" class="ghost" type="button">☆ В избранное</button>
+        <button id="joke-copy" class="ghost" type="button">Копировать</button>
+      </div>
+      <p id="joke-error" class="error hidden"></p>
+      <section class="panel">
+        <div class="panel-head">
+          <h2>★ Избранные шутки</h2>
+          <button id="joke-clear" class="link" type="button">Очистить всё</button>
+        </div>
+        <ul id="joke-favs" class="list"></ul>
+      </section>
+    </div>
+
+    <footer><small>Quotes API: dummyjson.com · Jokes API: jokeapi.dev</small></footer>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
