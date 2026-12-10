@@ -17,7 +17,6 @@
 
 - Website: https://kutmankairatov.github.io/quote-joke-generator/
 - Figma: https://www.figma.com/design/iHfkS251N3xVpQslGqXeXN/Quote-and-Joke-Generator
-- Figma (prototype): https://www.figma.com/proto/iHfkS251N3xVpQslGqXeXN/Quote-and-Joke-Generator
 - Presentation: https://kutmankairatov.github.io/quote-joke-generator/presentation.pdf
 
 ## QR-коды
